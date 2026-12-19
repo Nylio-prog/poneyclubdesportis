@@ -478,4 +478,18 @@ export const events: ClubEvent[] = [
       "During the autumn half-term holidays, Poney Club Desportis is offering half-day Shetland courses from 2pm to 5pm on Monday, October 26, Tuesday, October 27 and Wednesday, October 28. The program includes pony grooming, games, rides and a fun introduction to horse riding.\n\nInformation and registration: +33 6 42 87 89 58.",
     image: "",
   },
+  {
+    id: "stages-noel-2026",
+    title: "Stages de Noël avec le Père Noël - 21, 22 et 23 décembre",
+    titleEn: "Christmas Courses with Santa Claus - December 21, 22 and 23",
+    startDate: "2026-12-21",
+    endDate: "2026-12-23",
+    startHour: "14:00",
+    endHour: "17:00",
+    description:
+      "Pendant les vacances de Noël, le Poney Club Desportis propose des stages de 14h à 17h le lundi 21, le mardi 22 et le mercredi 23 décembre. Le Père Noël sera des nôtres !\n\nToute l'équipe vous souhaite de belles fêtes et un joyeux Noël à tous !",
+    descriptionEn:
+      "During the Christmas holidays, Poney Club Desportis is offering courses from 2pm to 5pm on Monday, December 21, Tuesday, December 22 and Wednesday, December 23. Santa Claus will be joining us!\n\nThe whole team wishes you happy holidays and a merry Christmas!",
+    image: "/events/cheval-noel.webp",
+  },
 ];

@@ -11,6 +11,10 @@ import {
 } from "@/lib/events";
 import type { Locale } from "@/lib/i18n/config";
 import { club, photos } from "@/lib/site";
+import Snowfall from "@/components/Snowfall";
+
+// Re-render at most hourly so date-based content (seasonal greetings, upcoming events) stays current.
+export const revalidate = 3600;
 
 const offerKeys = ['lessons', 'camps', 'rides', 'boarding'] as const;
 const offerMedia = {
@@ -34,6 +38,10 @@ export default function Accueil() {
   const locale = useLocale() as Locale;
   const now = new Date();
   const showNewYearMessage = now.getMonth() === 0 || now.getMonth() === 1;
+  const showChristmasMessage = now.getMonth() === 11;
+  const christmasEvent = showChristmasMessage
+    ? events.find((event) => event.id?.startsWith('stages-noel') && getEventEndDateTime(event) >= now)
+    : undefined;
   const featuredEvents = getFeaturedEvents(events, 3, now);
   const facilities = t.raw('domain.facilities') as string[];
   const [leadTestimonial, ...otherTestimonials] = testimonialKeys;
@@ -54,12 +62,28 @@ export default function Accueil() {
           className="object-cover object-[60%_center]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/50" />
+        {showChristmasMessage && <Snowfall />}
 
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-14 md:px-10 md:pb-20">
           <p className="eyebrow text-sand">
             {t('hero.title')} <span className="hidden sm:inline">· {t('hero.kicker')}</span>
           </p>
           <h1 className="mt-5 max-w-4xl text-5xl leading-[0.95] md:text-8xl">{t('hero.headline')}</h1>
+          {showChristmasMessage && (
+            <div className="mt-5">
+              <p className="text-balance font-serif text-2xl italic text-sand md:text-3xl">{t('hero.christmas')}</p>
+              {christmasEvent && (
+                <Link
+                  href={`/actualites#${christmasEvent.id}`}
+                  className="mt-4 inline-flex flex-wrap items-center gap-x-3 gap-y-1 border border-sand/50 bg-black/25 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-paper backdrop-blur-sm transition-colors hover:border-sand hover:text-sand"
+                >
+                  <span>{getEventTitle(christmasEvent, locale)}</span>
+                  <span className="text-paper/70">{getEventTimeLabel(christmasEvent, locale)}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              )}
+            </div>
+          )}
           {showNewYearMessage && (
             <p className="mt-4 font-serif text-2xl italic text-sand">
               {t('hero.newYear', { year: now.getFullYear() })}
