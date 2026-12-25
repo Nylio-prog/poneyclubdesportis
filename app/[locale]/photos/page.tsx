@@ -1,6 +1,13 @@
 import ResponsiveImage from "@/components/ResponsiveImage";
 import PageHeader from "@/components/PageHeader";
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import santaPortrait from '@/public/photos/pere-noel-a-cheval-portrait.webp';
+import shetlandsCircle from '@/public/photos/shetlands-enfants-en-cercle.webp';
+import santaTrail from '@/public/photos/pere-noel-a-cheval-chemin.webp';
+import shetlandsLine from '@/public/photos/shetlands-enfants-en-file.webp';
+import santaArena from '@/public/photos/pere-noel-a-cheval-carriere.webp';
+import shetlandWalk from '@/public/photos/shetland-enfant-au-pas.webp';
+import santaTrot from '@/public/photos/pere-noel-a-cheval-au-trot.webp';
 import photo5975 from '@/public/photos/IMG_5975.jpeg';
 import photo5981 from '@/public/photos/IMG_5981.jpeg';
 import photo6056 from '@/public/photos/IMG_6056.jpeg';
@@ -17,6 +24,13 @@ import photo20260628G from '@/public/photos/IMG-20260628-WA0009.jpg';
 import photoCollage from '@/public/photos/Minimal Square Photo Collage Photography Instagram Post.png';
 
 const photos = [
+  santaPortrait,
+  shetlandsCircle,
+  santaTrail,
+  shetlandsLine,
+  santaArena,
+  shetlandWalk,
+  santaTrot,
   photo5975,
   photo5981,
   photo6056,
@@ -58,6 +72,7 @@ export default async function MasonryPhotoGallery({
               src={photo}
               alt={`${t('altText')} ${index + 1}`}
               placeholder="blur"
+              quality={60}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="h-auto w-full transition-transform duration-700 group-hover:scale-105"
             />
